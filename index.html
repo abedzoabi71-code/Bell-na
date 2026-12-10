@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Belléna</title>
+  <link rel="icon" href="logo.PNG">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&display=swap">
@@ -117,16 +118,21 @@
       direction: ltr; /* English logo on left side */
     }
     .top .mark {
-      font-family: var(--font-latin);
-      font-style: italic;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--deep); /* dark pink, not black */
+      display: flex;
+      align-items: center;
+      height: 45px;
+      width: 100px;
+      overflow: hidden;
+      border-radius: 10px;
       direction: ltr;
-      letter-spacing: -0.01em;
       text-decoration: none;
-      line-height: 1;
-      display: inline-block;
+      flex-shrink: 0;
+    }
+    .top .mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
     }
     .top .top-cta {
       display: inline-flex;
@@ -175,11 +181,17 @@
       text-align: center;
       background-image:
         linear-gradient(180deg, rgba(35, 10, 22, 0.52) 0%, rgba(35, 10, 22, 0.16) 45%, rgba(35, 10, 22, 0.62) 100%),
-        url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=2000&q=85');
+        url('hero.jpeg');
       background-size: cover;
       background-position: center 32%;
       background-repeat: no-repeat;
       overflow: hidden;
+      @media (min-width: 768px) {
+  .hero {
+    background-size: 100% auto;
+    background-position: center 32%;
+  }
+}
     }
     .hero-brand-wrap {
       display: flex;
@@ -276,6 +288,7 @@
       border-radius: 50%;
       background: var(--surface);
       border: 1.5px solid var(--line);
+      overflow: hidden;
       display: grid;
       place-items: center;
       transition: transform 0.25s, background 0.25s;
@@ -292,6 +305,12 @@
       stroke-width: 1.7;
       stroke-linecap: round;
       stroke-linejoin: round;
+    }
+    .pi .disc img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
     }
     .pi span {
       font-weight: 700;
@@ -334,7 +353,8 @@
     .gallery-slide img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #3a2418;
     }
     .gallery-slide-caption {
       position: absolute;
@@ -446,7 +466,24 @@
     .product-card .card-img img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #3a2418;
+    }
+    .product-card .price.soon {
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .product-card .btn.soon {
+      background: transparent;
+      color: var(--deep);
+      pointer-events: none;
+      cursor: default;
+    }
+    .product-card .btn.soon:hover {
+      background: transparent;
+      color: var(--deep);
+      border-color: var(--deep);
     }
     .product-card .card-body {
       display: flex;
@@ -528,14 +565,27 @@
       direction: rtl;
     }
     .ba .before {
-      background: radial-gradient(circle at 30% 30%, #c8949f 0 8%, transparent 9%), radial-gradient(circle at 68% 58%, #c8949f 0 6%, transparent 7%), linear-gradient(160deg, #d9aeb8, #b8808d);
       color: #3a0f25;
     }
     .ba .after {
-      background: linear-gradient(160deg, #FFE9EF, #F9B9CD);
       color: #4B1230;
       clip-path: inset(0 0 0 var(--p));
       justify-items: end;
+    }
+    .ba .layer img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    .ba .layer span {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 244, 246, 0.86);
+      padding: 6px 12px;
+      border-radius: 12px;
     }
     .ba .before span { justify-self: start; }
     .ba .layer small { display: block; font-weight: 400; opacity: 0.85; font-size: 0.85rem; }
@@ -614,8 +664,12 @@
       background: var(--petal);
       border: 1px solid var(--line);
       overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--deep);
+      font-size: 0.95rem;
     }
-    .voice-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .voice-meta strong { display: block; font-size: 0.95rem; line-height: 1.3; }
     .voice-meta small { color: var(--muted); font-size: 0.8rem; }
     .voice-stars { color: #D4AF37; font-size: 0.9rem; letter-spacing: 1px; }
@@ -644,24 +698,19 @@
       aspect-ratio: 1;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: var(--bg);
+      background: #e8a8be;
       border: 2px solid var(--line);
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 10px;
-      direction: rtl;
+      overflow: hidden;
+      padding: 0;
+      direction: ltr;
       z-index: 5;
     }
-    .hub-center .mark {
-      font-size: clamp(1.3rem, 4.5vw, 1.85rem);
-      line-height: 1.1;
-      color: var(--deep);
-    }
-    .hub-center small {
-      font-size: clamp(0.68rem, 2vw, 0.8rem);
-      color: var(--muted);
-      margin-top: 2px;
+    .hub-center img {
+      width: 165%;
+      height: 165%;
+      object-fit: contain;
+      object-position: center 28%;
+      margin: -15% 0 0 0;
     }
     .cat-item {
       position: absolute;
@@ -947,7 +996,20 @@
       font-size: 0.9rem;
       border-top: 1px solid var(--line);
     }
-    footer .mark { font-size: 2.2rem; display: block; margin-bottom: 4px; color: var(--deep); }
+    footer .mark {
+      display: block;
+      width: 160px;
+      height: 56px;
+      margin: 0 auto 8px;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    footer .mark img {
+      width: 100%;
+      height: 190%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
   </style>
 </head>
 <body>
@@ -957,7 +1019,7 @@
      - Logo color is DARK PINK (#A82D5A), not black -->
 <header class="top">
   <div class="wrap">
-    <a href="#hero" class="mark" title="Belléna">Belléna</a>
+    <a href="#hero" class="mark" title="Belléna"><img src="logo.PNG" alt="Belléna"></a>
     <a class="top-cta" href="#talk">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       <span>تواصلي معنا</span>
@@ -970,8 +1032,8 @@
      ========================================================= -->
 <section class="hero" id="hero" aria-label="الواجهة الرئيسية">
   <div class="hero-brand-wrap">
-    <h1 class="hero-brand">Belléna</h1>
-    <span class="hero-brand-sub">جمال مغربي أصيل</span>
+    <h1 class="hero-brand"></h1>
+    <span class="hero-brand-sub"></span>
   </div>
 </section>
 
@@ -981,8 +1043,7 @@
 <section class="band brand-slogan-section" id="about">
   <div class="wrap">
     <p class="brand-slogan-line">
-      عناية طبيعية بأصل <em>مغربي</em> للجسم والبشرة، أشياء ما كنتِ تلاقينها عندنا، صارت هون بين إيديكِ.
-    </p>
+      من زُرقة النيلة وحُمرة العِكر الفاسي إلى سَواد الصابون البلدي، جمعنا لكِ ما يحتاجه جسمكِ من طقوس العناية المغربية، لتنعمي في حمّامكِ ببشرة ناعمة وروائح منعشة وشعورٍ بالنظافة والأنوثة الطاغية    </p>
   </div>
 </section>
 
@@ -998,59 +1059,59 @@
 
     <!-- Product Icons -->
     <div class="picons">
-      <div class="pi"><div class="disc"><svg viewBox="0 0 48 48"><rect x="8" y="17" width="32" height="18" rx="7"/><circle cx="16" cy="10" r="2.5"/><circle cx="26" cy="8" r="1.8"/><circle cx="33" cy="12" r="2.2"/></svg></div><span>صابون أسود مغربي</span></div>
-      <div class="pi"><div class="disc"><svg viewBox="0 0 48 48"><path d="M6 38c4-12 10-20 18-20s14 8 18 20z"/><circle cx="24" cy="10" r="1.6"/><circle cx="17" cy="12" r="1.2"/><circle cx="31" cy="12" r="1.2"/></svg></div><span>النيلة الزرقاء</span></div>
-      <div class="pi"><div class="disc"><svg viewBox="0 0 48 48"><path d="M8 30l6-14 12-6 12 8 4 14-8 8H16z"/><path d="M14 16l8 8 12-6M22 24l-2 14"/></svg></div><span>حجر العكر الفاسي</span></div>
-      <div class="pi"><div class="disc"><svg viewBox="0 0 48 48"><path d="M7 22h34a17 17 0 0 1-34 0z"/><path d="M17 16c-2-3 2-4 0-8M25 16c-2-3 2-4 0-8M33 16c-2-3 2-4 0-8"/></svg></div><span>الدلكة السودانية</span></div>
-      <div class="pi"><div class="disc"><svg viewBox="0 0 48 48"><rect x="16" y="20" width="16" height="22" rx="5"/><path d="M20 20v-6h8v6M24 14V6"/><path d="M24 27c-3 4-3 7 0 7s3-3 0-7z"/></svg></div><span>زيت السعد</span></div>
-      <div class="pi"><div class="disc"><svg viewBox="0 0 48 48"><path d="M8 22h26v8a13 13 0 0 1-26 0z"/><path d="M34 24h3a4 4 0 0 1 0 8h-4"/><path d="M14 16c-2-3 2-4 0-8M22 16c-2-3 2-4 0-8"/></svg></div><span>شاي الأنوثة</span></div>
-      <div class="pi"><div class="disc"><svg viewBox="0 0 48 48"><rect x="10" y="14" width="28" height="7" rx="3"/><path d="M12 21v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V21"/></svg></div><span>كريم ترطيب<small>الاسم قيد الاختيار</small></span></div>
-      <div class="pi"><div class="disc"><svg viewBox="0 0 48 48"><path d="M7 20h34v16a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6z"/><path d="M10 20c0-5 6-8 14-8s14 3 14 8"/></svg></div><span>زبدة<small>الاسم قيد الاختيار</small></span></div>
-      <div class="pi"><div class="disc"><svg viewBox="0 0 48 48"><path d="M10 30l6-12 7 10-4 12zM25 38l5-20 8 8-3 12z"/></svg></div><span>أملاح رجلين</span></div>
+      <div class="pi"><div class="disc"><img src="Sabon%20noir.jpeg" alt="الصابون الأسود"></div><span>صابون أسود مغربي</span></div>
+      <div class="pi"><div class="disc"><img src="Nilla.jpeg" alt="النيلة الزرقاء"></div><span>النيلة الزرقاء</span></div>
+      <div class="pi"><div class="disc"><img src="Rouge.jpeg" alt="حجر العكر الفاسي"></div><span>حجر العكر الفاسي</span></div>
+      <div class="pi"><div class="disc"><img src="Dalka%20dO%E2%80%99r.jpeg" alt="الدلكة"></div><span>الدلكة الذهبية</span></div>
+      <div class="pi"><div class="disc"><img src="Velour%C3%A9.jpeg" alt="زبدة الجسم"></div><span>Velouré<small>زبدة الجسم</small></span></div>
+      <div class="pi"><div class="disc"><img src="Th%C3%A9%20de%20la%20F%C3%A9minit%C3%A9.jpeg" alt="شاي الأنوثة"></div><span>شاي الأنوثة</span></div>
+      <div class="pi"><div class="disc"><img src="Fleurs.jpeg" alt="عطر الجسم"></div><span>Fleurs<small>عطر جسم</small></span></div>
+      <div class="pi"><div class="disc"><img src="Fleuna.jpeg" alt="Fleuna"></div><span>Fleuna<small>كريم</small></span></div>
+      <div class="pi"><div class="disc"><img src="De%C3%B3dorant.jpeg" alt="مزيل العرق"></div><span>مزيل العرق</span></div>
     </div>
 
     <!-- Gallery Switcher -->
     <div class="essentials-gallery" id="essGallery">
       <div class="gallery-main">
         <div class="gallery-slide active">
-          <img src="https://images.unsplash.com/photo-1608248597359-5776d634db4b?auto=format&fit=crop&w=1200&q=80" alt="الصابون الأسود المغربي">
+          <img src="Sabon%20noir.jpeg" alt="الصابون الأسود المغربي">
           <div class="gallery-slide-caption">
             <strong>الصابون الأسود البلدي المغربي</strong>
             <span>زيت الزيتون النقي وتقشير عميق</span>
           </div>
         </div>
         <div class="gallery-slide">
-          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=80" alt="النيلة الزرقاء">
+          <img src="Nilla.jpeg" alt="النيلة الزرقاء">
           <div class="gallery-slide-caption">
             <strong>النيلة الزرقاء الصحراوية</strong>
             <span>سر التفتيح وتوحيد لون البشرة</span>
           </div>
         </div>
         <div class="gallery-slide">
-          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80" alt="حجر العكر الفاسي">
+          <img src="Rouge.jpeg" alt="حجر العكر الفاسي">
           <div class="gallery-slide-caption">
             <strong>حجر العكر الفاسي الأصلي</strong>
             <span>توريد طبيعي للشفاه والوجنتين</span>
           </div>
         </div>
         <div class="gallery-slide">
-          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80" alt="الدلكة السودانية">
+          <img src="Dalka%20dO%E2%80%99r.jpeg" alt="الدلكة الذهبية">
           <div class="gallery-slide-caption">
-            <strong>الدلكة العشبية الملكية</strong>
+            <strong>الدلكة الذهبية</strong>
             <span>تنقية المسام وعطر أنثوي يدوم</span>
           </div>
         </div>
         <div class="gallery-slide">
-          <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1200&q=80" alt="زيت السعد">
+          <img src="Fleurs.jpeg" alt="عطر الجسم">
           <div class="gallery-slide-caption">
-            <strong>زيت السعد المركز</strong>
-            <span>تخفيف نمو الشعر ونعومة فائقة</span>
+            <strong>Fleurs عطر الجسم</strong>
+            <span>رذاذ عطري منعش للجسم</span>
           </div>
         </div>
         <div class="gallery-slide">
-          <img src="https://images.unsplash.com/photo-1556228722-d0b5de75d774?auto=format&fit=crop&w=1200&q=80" alt="كريم وزبدة ترطيب">
+          <img src="Velour%C3%A9.jpeg" alt="زبدة الجسم">
           <div class="gallery-slide-caption">
-            <strong>كريم وزبدة الترطيب</strong>
+            <strong>Velouré زبدة الجسم</strong>
             <span>ترطيب عميق وحماية للبشرة</span>
           </div>
         </div>
@@ -1058,28 +1119,28 @@
 
       <div class="gallery-thumbs" id="galleryThumbs">
         <button class="thumb-btn active" type="button" data-idx="0">
-          <div class="thumb-img"><img src="https://images.unsplash.com/photo-1608248597359-5776d634db4b?auto=format&fit=crop&w=240&q=80" alt="صابون مغربي"></div>
+          <div class="thumb-img"><img src="Sabon%20noir.jpeg" alt="صابون مغربي"></div>
           <span>صابون مغربي</span>
         </button>
         <button class="thumb-btn" type="button" data-idx="1">
-          <div class="thumb-img"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=240&q=80" alt="نيلة زرقاء"></div>
+          <div class="thumb-img"><img src="Nilla.jpeg" alt="نيلة زرقاء"></div>
           <span>نيلة زرقاء</span>
         </button>
         <button class="thumb-btn" type="button" data-idx="2">
-          <div class="thumb-img"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=240&q=80" alt="عكر فاسي"></div>
+          <div class="thumb-img"><img src="Rouge.jpeg" alt="عكر فاسي"></div>
           <span>عكر فاسي</span>
         </button>
         <button class="thumb-btn" type="button" data-idx="3">
-          <div class="thumb-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=240&q=80" alt="دلكة"></div>
+          <div class="thumb-img"><img src="Dalka%20dO%E2%80%99r.jpeg" alt="دلكة"></div>
           <span>دلكة</span>
         </button>
         <button class="thumb-btn" type="button" data-idx="4">
-          <div class="thumb-img"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=240&q=80" alt="زيت السعد"></div>
-          <span>زيت السعد</span>
+          <div class="thumb-img"><img src="Fleurs.jpeg" alt="عطر الجسم"></div>
+          <span>Fleurs</span>
         </button>
         <button class="thumb-btn" type="button" data-idx="5">
-          <div class="thumb-img"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=240&q=80" alt="كريم وزبدة"></div>
-          <span>كريم وزبدة</span>
+          <div class="thumb-img"><img src="Velour%C3%A9.jpeg" alt="زبدة الجسم"></div>
+          <span>زبدة الجسم</span>
         </button>
       </div>
     </div>
@@ -1092,81 +1153,130 @@
 <section class="band" id="bestsellers">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">Best Sellers</span>
-      <h2>الأكثر مبيعاً</h2>
-      <p>المنتجات الأكثر طلباً من زبوناتنا لروتين العناية والجمال المغربي.</p>
+      <span class="eyebrow">Coming Soon</span>
+      <h2>منتجاتنا</h2>
+      <p>مجموعة Belléna قادمة قريباً — تصفّحي المنتجات واستعدّي للطقوس المغربية.</p>
     </div>
 
     <div class="cards-scroll">
-      <!-- 1 -->
       <div class="product-card">
         <div class="card-img">
-          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=400&q=80" alt="النيلة الزرقاء المغربية الأصلية">
+          <img src="Nilla.jpeg" alt="النيلة الزرقاء">
         </div>
         <div class="card-body">
-          <h3>النيلة الزرقاء الصحراوية الحرة</h3>
-          <div class="price">65 ₪ <small>85 ₪</small></div>
-          <a class="btn" href="#talk">أضيفي للسلة</a>
+          <h3>Nilla النيلة الزرقاء</h3>
+          <div class="price soon">قريباً</div>
+          <span class="btn soon">Coming Soon</span>
         </div>
       </div>
 
-      <!-- 2 -->
       <div class="product-card">
         <div class="card-img">
-          <img src="https://images.unsplash.com/photo-1608248597359-5776d634db4b?auto=format&fit=crop&w=400&q=80" alt="الصابون الأسود البلدي">
+          <img src="Sabon%20noir.jpeg" alt="الصابون الأسود البلدي">
         </div>
         <div class="card-body">
-          <h3>الصابون الأسود البلدي + ليفة كيس</h3>
-          <div class="price">55 ₪ <small>70 ₪</small></div>
-          <a class="btn" href="#talk">أضيفي للسلة</a>
+          <h3>Sabon noir الصابون الأسود</h3>
+          <div class="price soon">قريباً</div>
+          <span class="btn soon">Coming Soon</span>
         </div>
       </div>
 
-      <!-- 3 -->
       <div class="product-card">
         <div class="card-img">
-          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80" alt="حجر العكر الفاسي الأصلي">
+          <img src="Rouge.jpeg" alt="حجر العكر الفاسي">
         </div>
         <div class="card-body">
-          <h3>حجر العكر الفاسي الفاسي الحر</h3>
-          <div class="price">75 ₪ <small>95 ₪</small></div>
-          <a class="btn" href="#talk">أضيفي للسلة</a>
+          <h3>Rouge حجر العكر الفاسي</h3>
+          <div class="price soon">قريباً</div>
+          <span class="btn soon">Coming Soon</span>
         </div>
       </div>
 
-      <!-- 4 -->
       <div class="product-card">
         <div class="card-img">
-          <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=400&q=80" alt="زيت السعد المركز">
+          <img src="Dalka%20dO%E2%80%99r.jpeg" alt="الدلكة الذهبية">
         </div>
         <div class="card-body">
-          <h3>زيت السعد المركز لتأخير نمو الشعر</h3>
-          <div class="price">80 ₪ <small>105 ₪</small></div>
-          <a class="btn" href="#talk">أضيفي للسلة</a>
+          <h3>Dalka d’Or الدلكة الذهبية</h3>
+          <div class="price soon">قريباً</div>
+          <span class="btn soon">Coming Soon</span>
         </div>
       </div>
 
-      <!-- 5 -->
       <div class="product-card">
         <div class="card-img">
-          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=400&q=80" alt="الدلكة السودانية">
+          <img src="Velour%C3%A9.jpeg" alt="زبدة الجسم">
         </div>
         <div class="card-body">
-          <h3>الدلكة السودانية العشبية الملكية</h3>
-          <div class="price">70 ₪ <small>90 ₪</small></div>
-          <a class="btn" href="#talk">أضيفي للسلة</a>
+          <h3>Velouré زبدة الجسم</h3>
+          <div class="price soon">قريباً</div>
+          <span class="btn soon">Coming Soon</span>
         </div>
       </div>
 
-      <!-- 6 -->
       <div class="product-card">
         <div class="card-img">
-          <img src="https://images.unsplash.com/photo-1556228722-d0b5de75d774?auto=format&fit=crop&w=400&q=80" alt="كريم وزبدة الترطيب">
+          <img src="Th%C3%A9%20de%20la%20F%C3%A9minit%C3%A9.jpeg" alt="شاي الأنوثة">
         </div>
         <div class="card-body">
-          <h3>كريم وزبدة الترطيب الفاخر للجسم</h3>
-          <div class="price">85 ₪ <small>110 ₪</small></div>
-          <a class="btn" href="#talk">أضيفي للسلة</a>
+          <h3>Thé de la Féminité شاي الأنوثة</h3>
+          <div class="price soon">قريباً</div>
+          <span class="btn soon">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-img">
+          <img src="Fleurs.jpeg" alt="عطر الجسم">
+        </div>
+        <div class="card-body">
+          <h3>Fleurs عطر الجسم</h3>
+          <div class="price soon">قريباً</div>
+          <span class="btn soon">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-img">
+          <img src="Fleuna.jpeg" alt="Fleuna">
+        </div>
+        <div class="card-body">
+          <h3>Fleuna كريم</h3>
+          <div class="price soon">قريباً</div>
+          <span class="btn soon">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-img">
+          <img src="Intime%20Wash.jpeg" alt="غسول حميمي">
+        </div>
+        <div class="card-body">
+          <h3>Intime Wash غسول حميمي</h3>
+          <div class="price soon">قريباً</div>
+          <span class="btn soon">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-img">
+          <img src="De%C3%B3dorant.jpeg" alt="مزيل العرق">
+        </div>
+        <div class="card-body">
+          <h3>Deódorant مزيل العرق</h3>
+          <div class="price soon">قريباً</div>
+          <span class="btn soon">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-img">
+          <img src="Tabrima.jpeg" alt="Tabrima">
+        </div>
+        <div class="card-body">
+          <h3>Tabrima</h3>
+          <div class="price soon">قريباً</div>
+          <span class="btn soon">Coming Soon</span>
         </div>
       </div>
     </div>
@@ -1200,8 +1310,14 @@
 
     <!-- Before / After split slider -->
     <div class="ba" id="ba">
-      <div class="layer before"><span>قبل<small>قبل الاستخدام المنتظم</small></span></div>
-      <div class="layer after"><span>بعد<small>بعد روتين النيلة والصابون البلدي</small></span></div>
+      <div class="layer before">
+        <img src="before.jpeg" alt="قبل الاستخدام">
+        <span>قبل<small>قبل الاستخدام المنتظم</small></span>
+      </div>
+      <div class="layer after">
+        <img src="after.jpeg" alt="بعد الاستخدام">
+        <span>بعد<small>بعد روتين النيلة والصابون البلدي</small></span>
+      </div>
       <div class="bar"></div>
       <div class="knob" aria-hidden="true">&#8596;</div>
       <input type="range" id="baRange" min="0" max="100" value="50" aria-label="حرّكي للمقارنة بين قبل وبعد">
@@ -1213,7 +1329,7 @@
         <!-- 1 -->
         <div class="voice">
           <div class="voice-head">
-            <div class="voice-avatar"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="مريم"></div>
+            <div class="voice-avatar" aria-hidden="true">م</div>
             <div class="voice-meta">
               <strong>مريم ع.</strong>
               <small>القدس</small>
@@ -1226,7 +1342,7 @@
         <!-- 2 -->
         <div class="voice">
           <div class="voice-head">
-            <div class="voice-avatar"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80" alt="ليلى"></div>
+            <div class="voice-avatar" aria-hidden="true">ل</div>
             <div class="voice-meta">
               <strong>ليلى خ.</strong>
               <small>حيفا</small>
@@ -1239,7 +1355,7 @@
         <!-- 3 -->
         <div class="voice">
           <div class="voice-head">
-            <div class="voice-avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="ديما"></div>
+            <div class="voice-avatar" aria-hidden="true">د</div>
             <div class="voice-meta">
               <strong>ديما س.</strong>
               <small>رام الله</small>
@@ -1252,7 +1368,7 @@
         <!-- 4 -->
         <div class="voice">
           <div class="voice-head">
-            <div class="voice-avatar"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=100&q=80" alt="سارة"></div>
+            <div class="voice-avatar" aria-hidden="true">س</div>
             <div class="voice-meta">
               <strong>سارة ن.</strong>
               <small>الناصرة</small>
@@ -1265,7 +1381,7 @@
         <!-- 5 -->
         <div class="voice">
           <div class="voice-head">
-            <div class="voice-avatar"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=100&q=80" alt="رزان"></div>
+            <div class="voice-avatar" aria-hidden="true">ر</div>
             <div class="voice-meta">
               <strong>رزان ط.</strong>
               <small>نابلس</small>
@@ -1278,7 +1394,7 @@
         <!-- 6 -->
         <div class="voice">
           <div class="voice-head">
-            <div class="voice-avatar"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="ياسمين"></div>
+            <div class="voice-avatar" aria-hidden="true">ي</div>
             <div class="voice-meta">
               <strong>ياسمين م.</strong>
               <small>الخليل</small>
@@ -1306,47 +1422,46 @@
 
     <div class="circle-stage">
       <div class="hub-center">
-        <span class="mark">Belléna</span>
-        <small>8 أقسام للعناية</small>
+        <img src="logo.PNG" alt="Belléna">
       </div>
 
       <div class="cat-item" style="--a: 0deg;">
-        <div class="cat-pic"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=160&q=80" alt="عناية بالجسم"></div>
+        <div class="cat-pic"><img src="Sabon%20noir.jpeg" alt="عناية بالجسم"></div>
         <span class="cat-name">عناية بالجسم</span>
       </div>
 
       <div class="cat-item" style="--a: 45deg;">
-        <div class="cat-pic"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=160&q=80" alt="عناية بالبشرة"></div>
+        <div class="cat-pic"><img src="Nilla.jpeg" alt="عناية بالبشرة"></div>
         <span class="cat-name">عناية بالبشرة</span>
       </div>
 
       <div class="cat-item" style="--a: 90deg;">
-        <div class="cat-pic"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=160&q=80" alt="كريمات ترطيب"></div>
+        <div class="cat-pic"><img src="Velour%C3%A9.jpeg" alt="كريمات ترطيب"></div>
         <span class="cat-name">كريمات ترطيب</span>
       </div>
 
       <div class="cat-item" style="--a: 135deg;">
-        <div class="cat-pic"><img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=160&q=80" alt="عطور"></div>
+        <div class="cat-pic"><img src="Fleurs.jpeg" alt="عطور"></div>
         <span class="cat-name">عطور</span>
       </div>
 
       <div class="cat-item" style="--a: 180deg;">
-        <div class="cat-pic"><img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=160&q=80" alt="عطور شعر"></div>
-        <span class="cat-name">عطور شعر</span>
+        <div class="cat-pic"><img src="Intime%20Wash.jpeg" alt="غسول حميمي"></div>
+        <span class="cat-name">غسول حميمي</span>
       </div>
 
       <div class="cat-item" style="--a: 225deg;">
-        <div class="cat-pic"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=160&q=80" alt="مستلزمات شعر"></div>
+        <div class="cat-pic"><img src="Dalka%20dO%E2%80%99r.jpeg" alt="مستلزمات شعر"></div>
         <span class="cat-name">مستلزمات شعر</span>
       </div>
 
       <div class="cat-item" style="--a: 270deg;">
-        <div class="cat-pic"><img src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=160&q=80" alt="مستلزمات القدم"></div>
+        <div class="cat-pic"><img src="Tabrima.jpeg" alt="مستلزمات القدم"></div>
         <span class="cat-name">مستلزمات القدم</span>
       </div>
 
       <div class="cat-item" style="--a: 315deg;">
-        <div class="cat-pic"><img src="https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=160&q=80" alt="اكسسوارات"></div>
+        <div class="cat-pic"><img src="Rouge.jpeg" alt="اكسسوارات"></div>
         <span class="cat-name">اكسسوارات</span>
       </div>
     </div>
@@ -1456,7 +1571,7 @@
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
-    <span class="mark">Belléna</span>
+    <span class="mark"><img src="logo.PNG" alt="Belléna"></span>
     عناية طبيعية بأصل مغربي
   </div>
 </footer>
